@@ -1,0 +1,32 @@
+# Replace both placeholder tags with the image lines from the publish workflow's summary.
+x-demo:
+  web: frontend
+  port: 80
+
+services:
+  frontend:
+    image: ghcr.io/brandon-fa/devsonbevs-frontend:placeholder
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+
+  backend:
+    image: ghcr.io/brandon-fa/devsonbevs-backend:placeholder
+    environment:
+      JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=50"
+    volumes:
+      - database:/app/database
+    healthcheck:
+      test: ["CMD", "bash", "-c", "echo > /dev/tcp/127.0.0.1/8080"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+
+volumes:
+  database:

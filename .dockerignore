@@ -4,4 +4,4 @@
 !backend/pom.xml
 !backend/src
 !config
-!database
+!database/schema.sql
