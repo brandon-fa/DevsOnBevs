@@ -1,0 +1,43 @@
+.isles-wordmark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--wordmark-size, clamp(2.25rem, 4.25vw, 3.65rem));
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.isles-boat {
+  position: relative;
+  flex: 0 0 2.55rem;
+  scale: var(--boat-scale, 1);
+  transform-origin: center;
+  height: 2.5rem;
+}
+
+.isles-boat::before,
+.isles-boat::after {
+  position: absolute;
+  content: "";
+}
+
+.isles-boat::before {
+  top: 0;
+  left: 0.65rem;
+  width: 1.55rem;
+  height: 1.65rem;
+  background: #ff785f;
+  clip-path: polygon(13% 0, 100% 100%, 0 100%);
+}
+
+.isles-boat::after {
+  bottom: 0.16rem;
+  inset-inline: 0;
+  height: 0.54rem;
+  border-radius: 0 0 55% 45% / 0 0 100% 100%;
+  background: currentColor;
+}

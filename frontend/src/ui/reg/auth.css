@@ -1,0 +1,62 @@
+.login-page,
+.create-page {
+  --auth-ink: #12334a;
+  --auth-ivory: #fff9e8;
+  --auth-sky: #ddf5ff;
+  --auth-sun: #ffd45a;
+  --auth-outline: #145e6e;
+  --auth-blue: #e1f4ff;
+  color: var(--auth-ink);
+}
+
+:is(.login-page, .create-page) .field input,
+.auth-link {
+  min-height: 3.5rem;
+  border: 1px solid var(--auth-outline);
+  border-radius: 0.875rem;
+  transition:
+    background-color 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+:is(.login-page, .create-page) .field input {
+  background: #fffdf6;
+  color: var(--auth-ink);
+  font-size: 1.125rem;
+}
+
+.auth-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 1.25rem;
+  background: #edfaff;
+  color: var(--auth-ink);
+  font-weight: 600;
+  text-align: center;
+  text-underline-offset: 0.2em;
+}
+
+:is(.login-page, .create-page) :focus-visible {
+  outline-color: var(--auth-outline);
+}
+
+:is(.login-page, .create-page) .field input:focus-visible,
+.auth-link:focus-visible {
+  background: var(--auth-blue);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.login-page, .create-page) .field input:hover,
+  .auth-link:hover {
+    background: var(--auth-blue);
+    transform: scale(1.018);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.login-page, .create-page) .field input:hover,
+  .auth-link:hover {
+    transform: none;
+  }
+}

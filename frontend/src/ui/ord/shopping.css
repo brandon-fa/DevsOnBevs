@@ -79,7 +79,7 @@
 }
 
 .store-open.is-open {
-  color: #2f7d4a;
+  color: #205f3c;
 }
 
 .store-open.is-closed {
@@ -890,4 +890,39 @@
   .order-dialog-actions .cart-add {
     width: 100%;
   }
+}
+
+.store-card.store-font-lebanese {
+  --market-surface: #dff4e6;
+  --market-ink: #215f47;
+}
+
+.store-card.store-font-caribbean {
+  --market-surface: #fff0bd;
+  --market-ink: #784306;
+}
+
+.store-card.store-font-greek {
+  --market-surface: #dcefff;
+  --market-ink: #205985;
+}
+
+.store-card.store-font-chinese {
+  --market-surface: #ffe1da;
+  --market-ink: #923c3b;
+}
+
+.store-card.store-font-indian {
+  --market-surface: #ffe8cb;
+  --market-ink: #873b19;
+}
+
+.store-card .store-cuisine,
+.store-card .store-open {
+  font-family: var(--font-body);
+  letter-spacing: normal;
+}
+
+.store-card .store-cuisine {
+  color: inherit;
 }

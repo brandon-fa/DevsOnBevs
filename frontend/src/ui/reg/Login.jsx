@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { saveAccount } from "./accountSession.js";
 import { dashboardPathForRole } from "./accountFactory.js";
-import "./create-account.css";
+import IslesWordmark from "../brand/IslesWordmark.jsx";
+import AuthStage from "./AuthStage.jsx";
+import "./login.css";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -39,37 +41,29 @@ export default function Login() {
   }
 
   return (
-    <>
-      <a className="skip-link" href="#main">Skip to content</a>
-      <main id="main" className="create-page">
-        <section className="brand-panel" aria-label="Little Isles">
-          <div><p className="wordmark">Little Isles</p><div className="brand-rule" aria-hidden="true" /></div>
-          <div className="brand-copy">
-            <p className="eyebrow">Ethnic groceries</p>
-            <h1 className="brand-title">The market, delivered.</h1>
-            <p className="lede">Order from grocers across the city. A courier brings the basket to your door.</p>
-          </div>
-        </section>
-        <section className="form-panel" aria-labelledby="login-title">
-          <div className="form-card">
-            <h2 id="login-title">Welcome back</h2>
-            <p className="form-intro">Log in to your Little Isles account.</p>
-            <form className="account-form" onSubmit={handleSubmit}>
-              {error && <div className="form-alert" role="alert">{error}</div>}
-              <label className="field" htmlFor="login-email">
-                <span>Email</span>
-                <input id="login-email" name="email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} />
-              </label>
-              <label className="field" htmlFor="login-password">
-                <span>Password</span>
-                <input id="login-password" name="password" type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} />
-              </label>
-              <button className="button-primary" type="submit" disabled={busy}>{busy ? "Logging in…" : "Log in"}</button>
-            </form>
-            <p className="form-intro" style={{ marginTop: "1rem", marginBottom: 0 }}>New to Little Isles? <Link to="/register">Create an account</Link></p>
-          </div>
-        </section>
-      </main>
-    </>
+    <AuthStage pageClass="login-page" titleId="login-title">
+    <div className="login-oval">
+      <div className="login-content">
+        <div className="login-brand">
+          <p><IslesWordmark /></p>
+          <p className="login-description">Discover grocers, markets, and bodegas in simulated Montréal.</p>
+        </div>
+        <h1 id="login-title">Log in</h1>
+        <form className="account-form" onSubmit={handleSubmit}>
+          {error && <div className="form-alert" role="alert">{error}</div>}
+          <label className="field" htmlFor="login-email">
+            <span>Email</span>
+            <input id="login-email" name="email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} />
+          </label>
+          <label className="field" htmlFor="login-password">
+            <span>Password</span>
+            <input id="login-password" name="password" type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} />
+          </label>
+          <button className="button-primary" type="submit" disabled={busy}>{busy ? "Logging in…" : "Log in"}</button>
+        </form>
+        <Link className="auth-link login-register" to="/register">Create an account</Link>
+      </div>
+    </div>
+    </AuthStage>
   );
 }

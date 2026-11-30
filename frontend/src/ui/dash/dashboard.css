@@ -1,38 +1,79 @@
 .dashboard {
+  --color-brown: #12334a;
+  --color-cream: #fffdf5;
+  --color-linen: #dcf2ef;
+  --color-clay: #ffd45a;
+  --color-clay-deep: #08656a;
+  --color-clay-deep-hover: #084f59;
+  --color-taupe: #4d6c76;
+  --shadow-card: 0 8px 24px rgb(18 51 74 / 9%);
+  --shadow-button: 0 3px 0 rgb(18 51 74 / 20%);
+  --dashboard-ground: #f2faf8;
+  --dashboard-water: #075663;
+  --dashboard-foam: #65cfca;
+
   min-height: 100vh;
   min-height: 100dvh;
-  background: var(--color-cream);
+  color: var(--color-brown);
+  background: var(--dashboard-ground);
 }
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 2;
-  background: var(--color-brown);
   color: var(--color-cream);
 }
 
+.site-header-wave {
+  display: block;
+  width: 100%;
+  height: clamp(1.05rem, 2.2vw, 2.3rem);
+  pointer-events: none;
+  fill: var(--dashboard-foam);
+}
+
+.site-header-wave path:last-child {
+  fill: var(--dashboard-water);
+}
+
 .site-header :focus-visible {
-  outline-color: var(--color-cream);
+  outline-color: var(--color-clay);
 }
 
 .site-header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  max-width: 72rem;
+  gap: 0.8rem;
+  width: min(100% - 2.5rem, 69.5rem);
+  min-height: 4.75rem;
   margin: 0 auto;
-  padding: 1rem 1.25rem;
+  padding-block: 0.55rem 0.25rem;
 }
 
-.wordmark {
-  flex: none;
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+.site-header-inner::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: calc(100% - clamp(1.05rem, 2.2vw, 2.3rem) + 1px);
+  background: var(--dashboard-water);
+  content: "";
+}
+
+.dashboard-home {
+  --wordmark-size: clamp(1.55rem, 3.3vw, 2.75rem);
+  --boat-scale: 0.82;
+
+  display: inline-flex;
+  min-height: 2.75rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.dashboard-home .isles-wordmark {
+  gap: 0.35rem;
+  white-space: nowrap;
 }
 
 .account-cluster {
@@ -40,19 +81,25 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  flex-wrap: wrap;
+  min-width: 0;
   gap: 0.75rem;
 }
 
 .cart-button {
   position: relative;
   display: grid;
+  flex: none;
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
   border: 1px solid var(--color-cream);
   border-radius: 999px;
   color: var(--color-cream);
+  transition: background-color 160ms var(--ease-out);
+}
+
+.cart-button:hover {
+  background: rgb(255 255 255 / 15%);
 }
 
 .cart-button svg {
@@ -79,22 +126,15 @@
   line-height: 1.15rem;
 }
 
-.wordmark-button {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-}
-
 .account-name {
-  max-width: 16rem;
+  max-width: min(100%, 16rem);
   font-weight: 600;
   overflow-wrap: break-word;
 }
 
 .account-identity {
   position: relative;
+  min-width: 0;
 }
 
 .account-menu-button {
@@ -140,7 +180,7 @@
 }
 
 .account-menu-item {
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding: 0.45rem 0.75rem;
   border: 0;
   border-radius: 8px;
@@ -246,36 +286,35 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.4rem 0.95rem 0.4rem 0.55rem;
+  max-width: 100%;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.8rem;
   border-radius: 999px;
-  background: linear-gradient(180deg, #f7f1e6 0%, var(--color-linen) 55%, #e4d8c4 100%);
+  background: var(--color-clay);
   color: var(--color-brown);
   font-weight: 600;
   line-height: 1.3;
-  box-shadow:
-    inset 0 1px 0 oklch(1 0 0 / 0.85),
-    0 1px 0 oklch(0.55 0.03 70 / 0.45),
-    0 5px 0 oklch(0.78 0.03 80 / 0.55),
-    0 10px 16px oklch(0.95 0.02 90 / 0.28);
-  transform: translateY(-2px);
-  transition: transform 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
+  transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.account-display-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .account-menu-button:hover .account-name-text {
-  transform: translateY(-4px);
-  box-shadow:
-    inset 0 1px 0 oklch(1 0 0 / 0.9),
-    0 1px 0 oklch(0.55 0.03 70 / 0.45),
-    0 7px 0 oklch(0.82 0.03 85 / 0.6),
-    0 14px 20px oklch(0.97 0.02 90 / 0.35);
+  background: #ffe38b;
+  transform: translateY(-2px);
 }
 
 .account-menu-button:active .account-name-text {
   transform: translateY(1px);
-  box-shadow:
-    inset 0 1px 0 oklch(1 0 0 / 0.5),
-    0 1px 0 oklch(0.45 0.03 70 / 0.3),
-    0 3px 8px oklch(0.25 0.02 50 / 0.22);
+}
+
+.site-header .account-menu :focus-visible {
+  outline-color: var(--color-clay-deep);
 }
 
 .account-icon {
@@ -523,7 +562,7 @@
 .order-meta {
   padding: 1rem;
   border-radius: var(--radius-inner);
-  background: oklch(0.32 0.018 58.085);
+  background: #0d495a;
 }
 
 .item-list {
@@ -565,27 +604,57 @@
   margin-top: 0.35rem;
 }
 
+.market-heading {
+  display: grid;
+  align-content: center;
+  min-height: 8.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid #b1e1da;
+  border-radius: var(--radius-outer);
+  background: url("/login-palms-right.svg") right 0.75rem bottom / 12rem auto no-repeat #ddf5ff;
+  padding-inline-end: min(36vw, 13rem);
+}
+
+.market-heading h2 {
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-style: italic;
+}
+
 .store-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.85rem;
 }
 
 .store-card {
   display: flex;
-  padding: 8px;
+  height: 100%;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--market-ink, #08656a) 24%, transparent);
   border-radius: var(--radius-outer);
-  background: var(--color-linen);
+  background: var(--market-surface, var(--color-linen));
+  color: var(--color-brown);
   box-shadow: var(--shadow-card);
+  transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .store-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgb(18 51 74 / 14%);
+  }
+}
+
+.store-card:active {
+  transform: translateY(1px);
 }
 
 .store-card-inner {
-  display: block;
+  display: flex;
   flex: 1;
-  width: 100%;
-  padding: 16px;
-  border-radius: var(--radius-inner);
-  background: var(--color-cream);
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1rem;
 }
 
 .store-mark {
@@ -593,12 +662,25 @@
   place-items: center;
   width: 3rem;
   height: 3rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.9rem;
   border-radius: 12px;
-  background: var(--color-brown);
-  color: var(--color-cream);
+  background: var(--market-ink, #08656a);
+  color: #fffdf5;
   font-family: var(--font-display);
   font-weight: 600;
+}
+
+.store-card .store-name {
+  color: var(--market-ink, var(--color-brown));
+  overflow-wrap: anywhere;
+}
+
+.store-card .store-open {
+  margin-top: auto;
+}
+
+.store-card .store-cuisine {
+  margin-bottom: 0.65rem;
 }
 
 .store-place {
@@ -618,19 +700,6 @@
 }
 
 @media (max-width: 800px) {
-  .site-header-inner {
-    flex-wrap: wrap;
-  }
-
-  .wordmark,
-  .account-cluster {
-    width: 100%;
-  }
-
-  .account-cluster {
-    justify-content: flex-start;
-  }
-
   .order-card {
     grid-template-columns: 1fr;
   }
@@ -643,5 +712,48 @@
 @media (max-width: 520px) {
   .steps {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header-inner {
+    width: calc(100% - 2rem);
+    gap: 0.45rem;
+  }
+
+  .dashboard-home .isles-wordmark {
+    gap: 0;
+  }
+
+  .dashboard-home .isles-boat {
+    flex-basis: 2.25rem;
+    scale: 0.65;
+  }
+
+  .account-cluster {
+    gap: 0.35rem;
+  }
+
+  .account-name-text {
+    padding-inline: 0.45rem;
+  }
+
+  .account-icon {
+    display: none;
+  }
+
+  .market-heading {
+    padding-inline-end: 5.5rem;
+    background-size: 7rem auto;
+    background-position: right -0.55rem bottom;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .store-card:hover,
+  .store-card:active,
+  .account-menu-button:hover .account-name-text,
+  .account-menu-button:active .account-name-text {
+    transform: none;
   }
 }

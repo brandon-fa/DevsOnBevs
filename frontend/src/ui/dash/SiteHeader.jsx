@@ -1,8 +1,9 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ROLE_LABELS, dashboardPathForRole } from "../reg/accountFactory.js";
 import { useCart } from "../ord/cartContext.js";
 import { clearAccount } from "../reg/accountSession.js";
+import IslesWordmark from "../brand/IslesWordmark.jsx";
 import { clearConsoleMessages } from "./consoleFeed.js";
 
 export default function SiteHeader({ account }) {
@@ -55,9 +56,9 @@ export default function SiteHeader({ account }) {
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        <button className="wordmark wordmark-button" type="button" onClick={() => navigate(home)}>
-          Little Isles
-        </button>
+        <Link className="dashboard-home" to={home}>
+          <IslesWordmark />
+        </Link>
         <div className="account-cluster">
           <div className="account-identity" ref={cluster}>
             <button
@@ -68,13 +69,13 @@ export default function SiteHeader({ account }) {
               aria-controls={menuId}
               onClick={() => setOpen((current) => !current)}
             >
-              <span className="role-badge">{ROLE_LABELS[account.role]}:</span>
+              <span className="role-badge">{ROLE_LABELS[account.role]}</span>
               <span className="account-name-text">
                 <svg className="account-icon" viewBox="0 0 24 24" aria-hidden="true">
                   <circle cx="12" cy="8" r="3.2" />
                   <path d="M5.5 19.2c1.2-3 3.5-4.5 6.5-4.5s5.3 1.5 6.5 4.5" />
                 </svg>
-                {account.fullName}
+                <span className="account-display-name">{account.fullName}</span>
               </span>
             </button>
             {open && (
@@ -119,6 +120,10 @@ export default function SiteHeader({ account }) {
           )}
         </div>
       </div>
+      <svg className="site-header-wave" viewBox="0 0 1440 42" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0H1440V28C1320 42 1200 39 1080 29S840 7 720 17 480 42 360 35 120 11 0 26Z" />
+        <path d="M0 0H1440V16C1320 31 1200 28 1080 19S840 0 720 9 480 31 360 26 120 3 0 15Z" />
+      </svg>
     </header>
   );
 }

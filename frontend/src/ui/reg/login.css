@@ -1,0 +1,102 @@
+.login-oval {
+  display: grid;
+  place-items: center;
+  width: min(100%, 44rem);
+  min-height: 43.5rem;
+  padding: 4.5rem clamp(2.25rem, 7vw, 6rem);
+  border: 3px solid var(--auth-outline);
+  border-radius: 49% 51% 46% 54% / 49% 47% 53% 51%;
+  background: linear-gradient(174deg, var(--auth-ivory) 74%, #ffefcb);
+  box-shadow: inset 0 0 0 4px #fffdf6, inset 0 0 0 6px #b7e4df, 0 14px 40px rgb(18 51 74 / 12%);
+}
+
+.login-content {
+  width: min(100%, 27rem);
+}
+
+.login-brand {
+  margin-bottom: 1.65rem;
+  text-align: center;
+  animation: login-brand-enter 450ms var(--ease-out) both;
+}
+
+@keyframes login-brand-enter {
+  from { transform: translateY(6px); }
+}
+
+.login-description {
+  max-width: 34ch;
+  margin: 0.6rem auto 0;
+  text-wrap: balance;
+}
+
+.login-content h1 {
+  margin-bottom: 0.9rem;
+  font-size: 1.75rem;
+  font-style: italic;
+  text-align: center;
+}
+
+.login-page .account-form {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.login-page .button-primary {
+  background: var(--auth-sun);
+  color: var(--auth-ink);
+  box-shadow: 0 2px 0 #ad741d;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .login-page .button-primary:hover:not(:disabled) {
+    background: #ffca47;
+    transform: translateY(-1px);
+  }
+
+  .login-page .button-primary:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+}
+
+.login-page .button-primary:disabled {
+  cursor: wait;
+  background: #f7df9b;
+}
+
+.login-page .form-alert {
+  background: #ffede5;
+  color: #8c3025;
+  overflow-wrap: anywhere;
+}
+
+.login-register {
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  margin: 0.75rem auto 0;
+  border-radius: 999px;
+}
+
+@media (max-width: 560px) {
+  .login-oval {
+    min-height: auto;
+    padding: 3.25rem clamp(1rem, 6vw, 2.75rem);
+    border-radius: 49% 51% 45% 55% / 12% 10% 13% 11%;
+  }
+
+  .login-brand {
+    margin-bottom: 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-brand {
+    animation: none;
+  }
+
+  .login-page .button-primary:hover:not(:disabled),
+  .login-page .button-primary:active:not(:disabled) {
+    transform: none;
+  }
+}

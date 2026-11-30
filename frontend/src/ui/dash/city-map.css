@@ -9,10 +9,12 @@
   min-height: 22rem;
   border-radius: var(--radius-inner);
   overflow: hidden;
+  border: 1px solid #b1e1da;
   background: var(--color-linen);
 }
 
 .city-map-details {
+  border: 1px solid #b1e1da;
   padding: 1rem 1.1rem;
   border-radius: var(--radius-inner);
   background: var(--color-linen);

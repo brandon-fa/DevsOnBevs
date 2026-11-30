@@ -151,7 +151,7 @@ export default function StoreList({ onFeedback }) {
 
   return (
     <section className="dash-section" aria-labelledby="nearby-title">
-      <div className="section-heading">
+      <div className={selectedStore ? "section-heading" : "section-heading market-heading"}>
         <h2 id="nearby-title" className={selectedStore ? storeFontClass(selectedStore.id) : undefined}>
           {selectedStore ? selectedStore.name : "Nearby groceries"}
         </h2>
@@ -182,7 +182,7 @@ export default function StoreList({ onFeedback }) {
               <li key={store.id}>
                 <button
                   type="button"
-                  className="store-card"
+                  className={`store-card ${storeFontClass(store.id)}`}
                   onClick={() => chooseStore(store)}
                 >
                   <span className="store-card-inner">
