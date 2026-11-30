@@ -1,11 +1,11 @@
-# Replace both placeholder tags with the image lines from the publish workflow's summary.
+# Images tagged with the frontend-design commit used for this submission.
 x-demo:
   web: frontend
   port: 80
 
 services:
   frontend:
-    image: ghcr.io/brandon-fa/devsonbevs-frontend:placeholder
+    image: ghcr.io/brandon-fa/devsonbevs-frontend:ce221cb3b964caf5a84e95e5d0f45f12dc65236f
     depends_on:
       backend:
         condition: service_healthy
@@ -16,7 +16,7 @@ services:
       retries: 6
 
   backend:
-    image: ghcr.io/brandon-fa/devsonbevs-backend:placeholder
+    image: ghcr.io/brandon-fa/devsonbevs-backend:ce221cb3b964caf5a84e95e5d0f45f12dc65236f
     environment:
       JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=50"
     volumes:
